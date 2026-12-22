@@ -1,6 +1,12 @@
+<img src="icons/icon-192.png" width="96" alt="FFTInspect icon: bars following a sinc function">
+
 # FFTInspect
 
 Live Fourier transforms on an iPhone: microphone spectrum and spectrogram, accelerometer and gyroscope spectrum, and the 2D transform of the camera image. It is a web app without dependencies or a build step. All data stays on the phone; a content security policy blocks requests to other hosts.
+
+![Audio, motion and camera modes side by side](docs/modes.png)
+
+*Audio, motion and camera mode, shown with the built-in demo signals.*
 
 ## Install
 
@@ -18,6 +24,12 @@ After the first start it also runs offline. When online, it loads the newest pus
 - **Freeze** keeps the last data. Settings, zoom and cursors still work on it.
 - **Reset** clears zoom, cursor, averages and peak hold.
 - Image and CSV export are at the end of the settings.
+
+### Camera views
+
+![Magnitude with radial profile, magnitude times phase colour, and magnitude beside phase](docs/camera-views.png)
+
+*Left: magnitude with the ring mean. Middle: brightness shows magnitude, colour shows phase. Right: magnitude and phase as separate plots.*
 
 ## Conventions
 
