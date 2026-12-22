@@ -1,0 +1,56 @@
+:root {
+  --bg: #0d1014; --panel: #171c22; --line: #2a323b; --text: #e6e9ec; --muted: #95a0ab; --accent: #56b4e9;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+[hidden] { display: none !important; }
+html, body { height: 100%; margin: 0; overflow: hidden; overscroll-behavior: none; }
+body {
+  position: fixed; inset: 0; display: flex; flex-direction: column;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  background: var(--bg); color: var(--text);
+  font: 15px/1.35 -apple-system, system-ui, sans-serif; font-variant-numeric: tabular-nums;
+  -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
+}
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; touch-action: manipulation; }
+button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+#info { min-height: 26px; padding: 4px 12px; font-size: 13px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#stage { position: relative; flex: 1; min-height: 0; }
+#plot { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; }
+#overlay { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; padding: 32px; text-align: center; background: var(--bg); }
+#message { margin: 0; max-width: 32ch; color: var(--muted); }
+.primary { min-height: 48px; padding: 0 32px; border-radius: 10px; background: var(--accent); color: #06121b; font-weight: 600; }
+
+#readout { display: flex; flex-wrap: wrap; align-content: flex-start; gap: 2px 16px; height: 64px; padding: 6px 12px; overflow-y: auto; font-size: 13px; border-top: 1px solid var(--line); }
+#readout span { white-space: nowrap; }
+#readout b { font-weight: 600; color: var(--accent); }
+#readout .main { flex-basis: 100%; }
+#readout .hint { color: var(--muted); white-space: normal; }
+
+#tools { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; padding: 6px 12px; }
+#tools button { min-height: 44px; border-radius: 9px; background: var(--panel); font-size: 14px; }
+#tools button[aria-pressed="true"] { background: var(--accent); color: #06121b; font-weight: 600; }
+#tabs { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); }
+#tabs button { min-height: 48px; color: var(--muted); }
+#tabs button[aria-current="true"] { color: var(--text); font-weight: 600; box-shadow: inset 0 2px 0 var(--accent); }
+
+/* The sheet leaves the upper part of the plot visible, so changes can be judged live. */
+#sheet { position: absolute; left: 0; right: 0; bottom: 0; max-height: 56%; display: flex; flex-direction: column; background: var(--panel); border-top: 1px solid var(--line); border-radius: 14px 14px 0 0; }
+#sheethead { display: flex; justify-content: space-between; align-items: center; padding: 4px 16px; border-bottom: 1px solid var(--line); }
+#sheethead button { min-height: 44px; padding: 0 4px 0 20px; color: var(--accent); font-weight: 600; }
+#fields { overflow-y: auto; overscroll-behavior: contain; padding: 0 16px calc(16px + env(safe-area-inset-bottom)); }
+.field { display: flex; align-items: center; justify-content: space-between; gap: 14px; min-height: 48px; border-bottom: 1px solid var(--line); }
+.field select { max-width: 58%; min-height: 36px; font: inherit; font-size: 16px; color: var(--text); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 0 8px; }
+.field input[type=range] { flex: 1; min-width: 90px; max-width: 46%; accent-color: var(--accent); }
+.field input[type=checkbox] { width: 24px; height: 24px; accent-color: var(--accent); }
+.field output { min-width: 58px; text-align: right; color: var(--muted); }
+.actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding-top: 12px; }
+.actions button { min-height: 44px; border-radius: 9px; background: var(--bg); }
+#video { position: absolute; width: 2px; height: 2px; opacity: 0.01; left: 0; top: 0; pointer-events: none; }
+
+@media (orientation: landscape) and (max-height: 500px) {
+  #readout { height: 32px; }
+  #tools button { min-height: 36px; } #tabs button { min-height: 38px; }
+  #sheet { left: 45%; max-height: 100%; }
+}

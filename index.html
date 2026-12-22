@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>FFTInspect</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<!-- The browser itself blocks any request to another host. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' blob: data:; media-src 'self' blob: mediastream:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#0d1014">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="FFTInspect">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="info" aria-live="off"></header>
+<main id="stage">
+  <canvas id="plot"></canvas>
+  <div id="overlay">
+    <p id="message"></p>
+    <button id="start" class="primary">Start</button>
+  </div>
+</main>
+<div id="readout"></div>
+<div id="tools">
+  <button id="freeze" aria-pressed="false">Freeze</button>
+  <button id="band" aria-pressed="false">Band</button>
+  <button id="reset">Reset</button>
+  <button id="open">Settings</button>
+</div>
+<nav id="tabs">
+  <button data-mode="audio">Audio</button>
+  <button data-mode="motion">Motion</button>
+  <button data-mode="camera">Camera</button>
+</nav>
+<section id="sheet" hidden aria-label="Settings">
+  <div id="sheethead"><strong id="sheettitle"></strong><button id="close">Done</button></div>
+  <div id="fields"></div>
+</section>
+<video id="video" playsinline muted></video>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
