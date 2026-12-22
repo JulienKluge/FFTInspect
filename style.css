@@ -7,7 +7,7 @@
 html, body { height: 100%; margin: 0; overflow: hidden; overscroll-behavior: none; }
 body {
   position: fixed; inset: 0; display: flex; flex-direction: column;
-  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) max(0px, calc(env(safe-area-inset-bottom) - 16px)) env(safe-area-inset-left);
   background: var(--bg); color: var(--text);
   font: 15px/1.35 -apple-system, system-ui, sans-serif; font-variant-numeric: tabular-nums;
   -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
@@ -15,7 +15,9 @@ body {
 button { font: inherit; color: inherit; background: none; border: 0; padding: 0; touch-action: manipulation; }
 button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 
-#info { min-height: 26px; padding: 4px 12px; font-size: 13px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* Extra space on top: iOS blurs the strip just below the status bar. */
+#info { min-height: 40px; padding: 16px 12px 6px; font-size: 13px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#view { position: relative; flex: 1; min-height: 0; display: flex; flex-direction: column; }
 #stage { position: relative; flex: 1; min-height: 0; }
 #plot { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; }
 #overlay { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; padding: 32px; text-align: center; background: var(--bg); }
@@ -26,6 +28,11 @@ button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px s
 #readout span { white-space: nowrap; }
 #readout b { font-weight: 600; color: var(--accent); }
 #readout .main { flex-basis: 100%; }
+/* Camera: no reserved space. Values float over the lower edge of the image area, or
+   (with two spectra, or in landscape) the row exists only while it has content. */
+#readout.float { position: absolute; left: 0; right: 0; bottom: 0; height: auto; max-height: 64px; border: 0; background: rgba(13, 16, 20, .72); pointer-events: none; }
+#readout.float.above { bottom: 130px; }
+#readout.collapse:empty { display: none; }
 #readout .hint { color: var(--muted); white-space: normal; }
 
 #tools { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; padding: 6px 12px; }
@@ -50,6 +57,7 @@ button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px s
 #video { position: absolute; width: 2px; height: 2px; opacity: 0.01; left: 0; top: 0; pointer-events: none; }
 
 @media (orientation: landscape) and (max-height: 500px) {
+  #info { min-height: 26px; padding: 4px 12px; }
   #readout { height: 32px; }
   #tools button { min-height: 36px; } #tabs button { min-height: 38px; }
   #sheet { left: 45%; max-height: 100%; }

@@ -19,7 +19,7 @@ const INTRO = {
   motion: 'Shows the live spectrum of the accelerometer or gyroscope, up to about 30 Hz.',
   camera: 'Shows the live 2D Fourier transform of the camera image. Images stay on this phone.',
 };
-let mode = modes[S.mode], running = false, frozen = false, dirty = true, attempt = 0, lock = null, textTime = 0;
+let mode = modes[S.mode], running = false, frozen = false, dirty = true, attempt = 0, lock = null, textTime = 0, filledTime = 0;
 
 // ---- start and stop -----------------------------------------------------
 function overlay(msg, button = 'Start') {
@@ -75,6 +75,7 @@ function resize() {
   const d = Math.min(3, window.devicePixelRatio || 1), r = plot.getBoundingClientRect();
   plot.width = Math.round(r.width * d); plot.height = Math.round(r.height * d);
   g.dpr = d; dirty = true;
+  if (running) paint(performance.now()); // resizing clears the canvas; avoid a blank frame
 }
 function paint(now) {
   const d = g.dpr;
@@ -84,8 +85,15 @@ function paint(now) {
 }
 function text() {
   $('info').textContent = mode.info() || TITLE[S.mode];
-  const items = mode.readout();
-  $('readout').replaceChildren(...(items.length ? items : [['', 'Tap the plot for a cursor. Pinch to zoom, double-tap to reset.', 'hint']]).map(([k, t, main]) => {
+  const items = mode.readout(), box = $('readout'), camera = S.mode === 'camera';
+  const float = camera && S.camera.view !== 'both' && innerHeight > innerWidth;
+  box.classList.toggle('float', float);
+  box.classList.toggle('above', float && mode.radial);
+  box.classList.toggle('collapse', camera);
+  // Where the row takes up space, let it outlive brief gaps so the plots don't jump.
+  if (items.length) filledTime = performance.now();
+  else if (camera && !float && !dirty && box.childElementCount && performance.now() - filledTime < 3000) return;
+  box.replaceChildren(...(items.length || camera ? items : [['', 'Tap the plot for a cursor. Pinch to zoom, double-tap to reset.', 'hint']]).map(([k, t, main]) => {
     const e = document.createElement('span'), b = document.createElement('b');
     if (main) e.className = main === 'hint' ? 'hint' : 'main';
     b.textContent = k === '' ? '' : `${k} `;
