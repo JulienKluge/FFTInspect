@@ -10,11 +10,11 @@ Live Fourier transforms on an iPhone: microphone spectrum and spectrogram, accel
 
 ## Install
 
-1. Push this folder to GitHub.
-2. In the repository: Settings → Pages → Deploy from a branch → `main`, `/ (root)`.
-3. Open `https://<user>.github.io/FFTInspect/` in Safari, then Share → Add to Home Screen.
+1. On your iPhone, open **<https://julienkluge.github.io/FFTInspect/>** in Safari.
+2. Tap Share → Add to Home Screen.
+3. Start FFTInspect from the Home Screen and allow access to the microphone, motion sensors or camera when asked.
 
-After the first start it also runs offline. When online, it loads the newest pushed version at start.
+It is free, needs no account, and also runs offline after the first start. Updates load automatically when you are online.
 
 ## Use
 
